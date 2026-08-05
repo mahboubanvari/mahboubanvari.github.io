@@ -52,13 +52,22 @@
   var nextBtn = box.querySelector("[data-lb='next']");
   var closeBtn = box.querySelector("[data-lb='close']");
 
+  // Serve the WebP copy of the full-size image where the browser can decode
+  // it, and the JPEG everywhere else. Tested once, not per image.
+  var useWebp = (function () {
+    try {
+      return document.createElement("canvas")
+        .toDataURL("image/webp").indexOf("data:image/webp") === 0;
+    } catch (e) { return false; }
+  })();
+
   var index = 0;
   var lastFocused = null;
   var scrollY = 0;
 
   function meta(el) {
     return {
-      src: el.getAttribute("data-full"),
+      src: (useWebp && el.getAttribute("data-full-webp")) || el.getAttribute("data-full"),
       title: el.getAttribute("data-title") || "",
       year: el.getAttribute("data-year") || "",
       medium: el.getAttribute("data-medium") || "",
@@ -69,7 +78,7 @@
   function preload(i) {
     var el = works[i];
     if (!el) return;
-    var src = el.getAttribute("data-full");
+    var src = (useWebp && el.getAttribute("data-full-webp")) || el.getAttribute("data-full");
     if (src) { var p = new Image(); p.src = src; }
   }
 
