@@ -52,14 +52,21 @@
   var nextBtn = box.querySelector("[data-lb='next']");
   var closeBtn = box.querySelector("[data-lb='close']");
 
-  // Serve the WebP copy of the full-size image where the browser can decode
-  // it, and the JPEG everywhere else. Tested once, not per image.
-  var useWebp = (function () {
-    try {
-      return document.createElement("canvas")
-        .toDataURL("image/webp").indexOf("data:image/webp") === 0;
-    } catch (e) { return false; }
+  var picAvif = box.querySelector('[data-lb="avif"]');
+  var picWebp = box.querySelector('[data-lb="webp"]');
+
+  // Which modern format this browser can decode. Only used to pre-load the
+  // neighbouring works; what is actually displayed is negotiated by <picture>.
+  var fmt = "webp";
+  (function () {
+    var probe = new Image();
+    probe.onload = function () { if (probe.width > 0) fmt = "avif"; };
+    probe.src = "data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAFwAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAQAAAAEAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAH21kYXQSAAoFGAAGBCAyDBgACiiihAAAsBNL2A==";
   })();
+
+  function srcset(base, ext) {
+    return base + "." + ext + " 1200w, " + base + "-lg." + ext + " 2800w";
+  }
 
   var index = 0;
   var lastFocused = null;
@@ -67,7 +74,7 @@
 
   function meta(el) {
     return {
-      src: (useWebp && el.getAttribute("data-full-webp")) || el.getAttribute("data-full"),
+      base: el.getAttribute("data-base"),
       title: el.getAttribute("data-title") || "",
       year: el.getAttribute("data-year") || "",
       medium: el.getAttribute("data-medium") || "",
@@ -78,15 +85,20 @@
   function preload(i) {
     var el = works[i];
     if (!el) return;
-    var src = (useWebp && el.getAttribute("data-full-webp")) || el.getAttribute("data-full");
-    if (src) { var p = new Image(); p.src = src; }
+    var base = el.getAttribute("data-base");
+    if (!base) return;
+    var p = new Image();
+    p.sizes = "92vw";
+    p.srcset = srcset(base, fmt);
   }
 
   function show(i) {
     index = (i + works.length) % works.length;
     var m = meta(works[index]);
 
-    imgEl.src = m.src;
+    picAvif.srcset = srcset(m.base, "avif");
+    picWebp.srcset = srcset(m.base, "webp");
+    imgEl.src = m.base + ".jpg";
     // The alt text names the work, so a screen reader announces which
     // painting is on screen rather than an empty image.
     imgEl.alt = m.title ? m.title + ", painting by Mahboub Anvari" : "";

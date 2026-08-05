@@ -603,6 +603,8 @@ a { color: inherit; }
   padding: clamp(20px, 4vw, 44px) var(--gutter);
 }
 
+.lightbox__pic { display: contents; }
+
 .lightbox__img {
   max-width: 100%;
   max-height: 100%;
