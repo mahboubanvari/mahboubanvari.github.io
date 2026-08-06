@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mahboubanvari.github.io/sitemap.xml
+Sitemap: https://mahboubanvari.com/sitemap.xml
