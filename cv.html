@@ -12,16 +12,18 @@
 <meta property="og:title" content="CV, Mahboub Anvari">
 <meta property="og:description" content="Curriculum vitae for the painter Mahboub Anvari: education, exhibitions, commissions and awards.">
 <meta property="og:url" content="https://mahboubanvari.github.io/cv.html">
-<meta property="og:image" content="https://mahboubanvari.github.io/images/recent4.jpg">
+<meta property="og:image" content="https://mahboubanvari.github.io/images/og-preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Neither One, Nor Many, a painting by Mahboub Anvari">
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#f3f3f2">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&amp;family=Newsreader:ital,wght@0,300;0,400;1,400&amp;display=swap">
+<link rel="preload" href="fonts/newsreader-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -49,7 +51,12 @@
   <section class="wrap page-head">
     <p class="eyebrow">Curriculum vitae</p>
     <h1 class="page-title">Mahboub Anvari Moghadam</h1>
-    <p class="page-intro lede">Born 1999 in Kerman, Iran. Lives in Dover, New Hampshire.</p>
+          <p class="cv__print">
+        <button class="cv__print-btn" type="button" onclick="window.print()">Download as PDF</button>
+        <span class="cv__print-note">Opens your browser's print dialogue. Choose "Save as PDF",
+        and untick "Headers and footers" so the page address and date are left off.</span>
+      </p>
+<p class="page-intro lede">Born 1999 in Kerman, Iran. Lives in Dover, New Hampshire.</p>
   </section>
 
   <section class="wrap">
@@ -120,7 +127,7 @@
 
 <footer class="site-footer">
   <div class="wrap site-footer__inner">
-    <p>&copy; 2026 Mahboub Anvari. All artwork reproduced with permission of the artist.</p>
+    <p>&copy; Mahboub Anvari. All artwork reproduced with permission of the artist.</p>
     <p><a href="mailto:mahboub.anvari.m@gmail.com">mahboub.anvari.m@gmail.com</a></p>
   </div>
 </footer>

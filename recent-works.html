@@ -12,16 +12,18 @@
 <meta property="og:title" content="Recent Works, Mahboub Anvari">
 <meta property="og:description" content="Paintings made since arriving in the United States. Mirrors and reflective surfaces recur here, multiplying and dividing the figure.">
 <meta property="og:url" content="https://mahboubanvari.github.io/recent-works.html">
-<meta property="og:image" content="https://mahboubanvari.github.io/images/recent3.jpg">
+<meta property="og:image" content="https://mahboubanvari.github.io/images/og-preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Neither One, Nor Many, a painting by Mahboub Anvari">
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#f3f3f2">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&amp;family=Newsreader:ital,wght@0,300;0,400;1,400&amp;display=swap">
+<link rel="preload" href="fonts/newsreader-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -83,12 +85,12 @@
       </figure>
       <figure class="work">
         <span class="work__frame">
-          <button class="work__button" type="button" data-work data-base="images/recent1" data-title="Light vs. Shadow" data-year="2024" data-medium="Acrylic on canvas" data-size="24 × 30 in (60 × 76 cm)"
+          <button class="work__button" type="button" data-work data-base="images/recent1" data-title="Light vs. Shadow" data-year="2024" data-medium="Acrylic on canvas" data-size="30 × 24 in (76 × 60 cm)"
                   aria-label="Open Light vs. Shadow in the viewer">
             <picture><source srcset="images/recent1.avif" type="image/avif"><source srcset="images/recent1.webp" type="image/webp"><img src="images/recent1.jpg" alt="Light vs. Shadow, acrylic on canvas, 2024" width="1280" height="1600" loading="lazy" decoding="async"></picture>
           </button>
         </span>
-        <figcaption class="caption"><span class="caption__title">Light vs. Shadow</span><span class="caption__meta">Acrylic on canvas &middot; 24 × 30 in (60 × 76 cm) &middot; 2024</span></figcaption>
+        <figcaption class="caption"><span class="caption__title">Light vs. Shadow</span><span class="caption__meta">Acrylic on canvas &middot; 30 × 24 in (76 × 60 cm) &middot; 2024</span></figcaption>
       </figure>
       <figure class="work">
         <span class="work__frame">
@@ -105,7 +107,7 @@
 
 <footer class="site-footer">
   <div class="wrap site-footer__inner">
-    <p>&copy; 2026 Mahboub Anvari. All artwork reproduced with permission of the artist.</p>
+    <p>&copy; Mahboub Anvari. All artwork reproduced with permission of the artist.</p>
     <p><a href="mailto:mahboub.anvari.m@gmail.com">mahboub.anvari.m@gmail.com</a></p>
   </div>
 </footer>
@@ -126,15 +128,15 @@
         </button>
       </div>
     </div>
-    <div class="lightbox__stage">
+    <figure class="lightbox__stage">
       <picture class="lightbox__pic">
-        <source data-lb="avif" type="image/avif" sizes="92vw">
-        <source data-lb="webp" type="image/webp" sizes="92vw">
+        <source data-lb="avif" type="image/avif" sizes="92vw" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 1w">
+        <source data-lb="webp" type="image/webp" sizes="92vw" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 1w">
         <img class="lightbox__img" alt=""
              src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
       </picture>
       <figcaption class="lightbox__caption"></figcaption>
-    </div>
+    </figure>
   </div>
 
 <script src="site.js" defer></script>

@@ -40,6 +40,15 @@
      sequence they see on the page.
      ---------------------------------------------------------------------- */
   var box = document.getElementById("lightbox");
+
+  // Escape closes the menu on every page. This must be registered before the
+  // early return below, or the five pages without a viewer never get it.
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    if (box && box.classList.contains("is-open")) return;  // viewer handles its own
+    closeNav();
+  });
+
   if (!box) return;
 
   var works = Array.prototype.slice.call(document.querySelectorAll("[data-work]"));
@@ -126,7 +135,14 @@
     document.body.style.position = "";
     document.body.style.top = "";
     document.body.style.width = "";
+    // html { scroll-behavior: smooth } would animate this restore, so the page
+    // visibly scrolled from the top back down on every close. Suppress it for
+    // this one call, then hand the setting back.
+    var html = document.documentElement;
+    var prev = html.style.scrollBehavior;
+    html.style.scrollBehavior = "auto";
     window.scrollTo(0, scrollY);
+    html.style.scrollBehavior = prev;
   }
 
   function open(i) {
