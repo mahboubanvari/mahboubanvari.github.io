@@ -64,8 +64,18 @@
     probe.src = "data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAFwAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAQAAAAEAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAH21kYXQSAAoFGAAGBCAyDBgACiiihAAAsBNL2A==";
   })();
 
-  function srcset(base, ext) {
-    return base + "." + ext + " 1200w, " + base + "-lg." + ext + " 2800w";
+  // Build the srcset for one work. The "w" number must be the file's real
+  // pixel width. The web files are sized by their LONG side (1200 px and
+  // 2800 px), so a tall painting is narrower than that. Using 1200w for a
+  // tall file made phones think it was wider than it is and shrink it on
+  // screen. The real width is worked out from the thumbnail's width/height.
+  function srcset(base, ext, el) {
+    var thumb = el && el.querySelector("img");
+    var w = thumb ? +thumb.getAttribute("width") : 0;
+    var h = thumb ? +thumb.getAttribute("height") : 0;
+    var ratio = (w > 0 && h > 0 && h > w) ? w / h : 1;  // width / height for tall works
+    return base + "." + ext + " " + Math.round(1200 * ratio) + "w, " +
+           base + "-lg." + ext + " " + Math.round(2800 * ratio) + "w";
   }
 
   var index = 0;
@@ -89,15 +99,15 @@
     if (!base) return;
     var p = new Image();
     p.sizes = "92vw";
-    p.srcset = srcset(base, fmt);
+    p.srcset = srcset(base, fmt, el);
   }
 
   function show(i) {
     index = (i + works.length) % works.length;
     var m = meta(works[index]);
 
-    picAvif.srcset = srcset(m.base, "avif");
-    picWebp.srcset = srcset(m.base, "webp");
+    picAvif.srcset = srcset(m.base, "avif", works[index]);
+    picWebp.srcset = srcset(m.base, "webp", works[index]);
     imgEl.src = m.base + ".jpg";
     // The alt text names the work, so a screen reader announces which
     // painting is on screen rather than an empty image.
