@@ -126,7 +126,14 @@
     document.body.style.position = "";
     document.body.style.top = "";
     document.body.style.width = "";
+    // Return to the visitor's spot instantly. The stylesheet turns on smooth
+    // scrolling for the whole page, which would otherwise make the page jump
+    // to the top and then visibly glide back down when the viewer closes.
+    var root = document.documentElement;
+    var previous = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
     window.scrollTo(0, scrollY);
+    root.style.scrollBehavior = previous;
   }
 
   function open(i) {
